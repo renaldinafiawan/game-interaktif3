@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Sambil Bermain - 15 Program Interaktif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+
+        .program-card.active {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .program-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-emoji {
+            font-size: 1.5rem;
+        }
+
+        .program-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .program-content {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .program-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .interactive-element {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e6ff;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .input-field {
+            padding: 10px 15px;
+            border: 2px solid #e0e6ff;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 5px;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .result-display {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .color-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .color-box:hover {
+            transform: scale(1.1);
+        }
+
+        .piano-key {
+            width: 50px;
+            height: 150px;
+            background: white;
+            border: 2px solid #333;
+            margin: 2px;
+            cursor: pointer;
+            transition: background 0.1s ease;
+            display: inline-block;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .piano-key:hover {
+            background: #f0f0f0;
+        }
+
+        .piano-key.black {
+            background: #333;
+            height: 100px;
+            width: 35px;
+            margin: 2px -18px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .drawing-canvas {
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            cursor: crosshair;
+            background: white;
+        }
+
+        .quiz-option {
+            background: #f0f4ff;
+            border: 2px solid #e0e6ff;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: #e0e6ff;
+            border-color: #667eea;
+        }
+
+        .quiz-option.correct {
+            background: #e8f5e8;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .quiz-option.wrong {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #c62828;
+        }
+
+        .memory-card {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            border: 2px solid #667eea;
+            color: #333;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .word-blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px solid #667eea;
+            margin: 0 5px;
+            padding: 2px 8px;
+            background: #f0f4ff;
+            border-radius: 4px;
+        }
+
+        .clock-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .shape-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .shape {
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .shape:hover {
+            transform: scale(1.1);
+        }
+
+        .circle { border-radius: 50%; background: #ff6b6b; }
+        .square { background: #4ecdc4; }
+        .triangle { 
+            width: 0; 
+            height: 0; 
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 80px solid #45b7d1;
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: #e0e6ff;
+            outline: none;
+            margin: 10px 0;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 768px) {
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .piano-key {
+                width: 40px;
+                height: 120px;
+            }
+            
+            .piano-key.black {
+                width: 28px;
+                height: 80px;
+                margin: 2px -14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Belajar Sambil Bermain</h1>
+            <p>15 Program Interaktif untuk Anak-anak</p>
+        </div>
+
+        <div class="programs-grid" id="programsGrid">
+            <!-- Program cards will be generated here -->
+        </div>
+
+        <div id="programContent" class="program-content">
+            <!-- Individual program content will be shown here -->
+        </div>
+    </div>
+
+    <script>
+        const programs = [
+            {
+                id: 1,
+                title: "Kalkulator Pintar",
+                emoji: "🧮",
+                description: "Belajar matematika dengan kalkulator yang mudah digunakan",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🧮 Kalkulator Pintar</h3>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <input type="number" id="num1" class="input-field" placeholder="Angka pertama" style="width: 120px;">
+                            <select id="operator" class="input-field" style="width: 80px;">
+                                <option value="+">+</option>
+                                <option value="-">-</option>
+                                <option value="*">×</option>
+                                <option value="/"">÷</option>
+                            </select>
+                            <input type="number" id="num2" class="input-field" placeholder="Angka kedua" style="width: 120px;">
+                            <button class="btn" onclick="calculate()">Hitung!</button>
+                        </div>
+                        <div id="calcResult" class="result-display" style="display: none;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Tebak Warna",
+                emoji: "🎨",
+                description: "Permainan menebak warna untuk melatih daya ingat",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🎨 Tebak Warna</h3>
+                        <p>Klik warna yang sama dengan yang ditampilkan!</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div id="targetColor" style="width: 100px; height: 100px; border-radius: 50%; margin: 20px auto; border: 3px solid #333;"></div>
+                            <div id="colorOptions" style="margin: 20px 0;"></div>
+                            <div id="colorScore" class="result-display" style="display: none;"></div>
+                            <button class="btn" onclick="startColorGame()">Mulai Permainan</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "Piano Mini",
+                emoji: "🎹",
+                description: "Mainkan piano virtual dan belajar musik",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🎹 Piano Mini</h3>
+                        <p>Klik tuts piano untuk memainkan nada!</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div id="piano" style="display: inline-block;">
+                                <div class="piano-key" data-note="C" onclick="playNote('C')"></div>
+                                <div class="piano-key black" data-note="C#" onclick="playNote('C#')"></div>
+                                <div class="piano-key" data-note="D" onclick="playNote('D')"></div>
+                                <div class="piano-key black" data-note="D#" onclick="playNote('D#')"></div>
+                                <div class="piano-key" data-note="E" onclick="playNote('E')"></div>
+                                <div class="piano-key" data-note="F" onclick="playNote('F')"></div>
+                                <div class="piano-key black" data-note="F#" onclick="playNote('F#')"></div>
+                                <div class="piano-key" data-note="G" onclick="playNote('G')"></div>
+                            </div>
+                            <div id="currentNote" class="result-display" style="display: none;"></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "Papan Gambar",
+                emoji: "✏️",
+                description: "Gambar dan berkreasi dengan papan gambar digital",
+                content: `
+                    <div class="interactive-element">
+                        <h3>✏️ Papan Gambar</h3>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <canvas id="drawingCanvas" class="drawing-canvas" width="400" height="300"></canvas>
+                            <div style="margin: 15px 0;">
+                                <button class="btn" onclick="clearCanvas()">Hapus Semua</button>
+                                <button class="btn" onclick="changeColor('red')">🔴 Merah</button>
+                                <button class="btn" onclick="changeColor('blue')">🔵 Biru</button>
+                                <button class="btn" onclick="changeColor('green')">🟢 Hijau</button>
+                                <button class="btn" onclick="changeColor('black')">⚫ Hitam</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Kuis Matematika",
+                emoji: "❓",
+                description: "Uji kemampuan matematika dengan kuis interaktif",
+                content: `
+                    <div class="interactive-element">
+                        <h3>❓ Kuis Matematika</h3>
+                        <div id="quizContainer">
+                            <div id="question" style="font-size: 1.5rem; margin: 20px 0; text-align: center;"></div>
+                            <div id="options"></div>
+                            <div id="quizResult" class="result-display" style="display: none;"></div>
+                            <button class="btn" onclick="startMathQuiz()">Mulai Kuis</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "Permainan Memori",
+                emoji: "🧠",
+                description: "Latih daya ingat dengan permainan kartu memori",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🧠 Permainan Memori</h3>
+                        <p>Temukan pasangan kartu yang sama!</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div id="memoryGame"></div>
+                            <div id="memoryScore" class="result-display" style="display: none;"></div>
+                            <button class="btn" onclick="startMemoryGame()">Mulai Permainan</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                title: "Cerita Interaktif",
+                emoji: "📚",
+                description: "Baca cerita dan isi kata-kata yang hilang",
+                content: `
+                    <div class="interactive-element">
+                        <h3>📚 Cerita Interaktif</h3>
+                        <div class="story-text">
+                            Pada suatu hari, ada seekor <span class="word-blank" contenteditable="true" data-answer="kelinci">_____</span> 
+                            yang sangat <span class="word-blank" contenteditable="true" data-answer="cepat">_____</span>. 
+                            Dia suka berlari di <span class="word-blank" contenteditable="true" data-answer="hutan">_____</span> 
+                            bersama teman-temannya. Suatu hari, dia bertemu dengan seekor 
+                            <span class="word-blank" contenteditable="true" data-answer="kura-kura">_____</span> yang lambat.
+                        </div>
+                        <button class="btn" onclick="checkStory()">Periksa Jawaban</button>
+                        <div id="storyResult" class="result-display" style="display: none;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                title: "Jam Digital",
+                emoji: "⏰",
+                description: "Belajar membaca waktu dengan jam digital",
+                content: `
+                    <div class="interactive-element">
+                        <h3>⏰ Jam Digital</h3>
+                        <div class="clock-display" id="digitalClock"></div>
+                        <div style="text-align: center;">
+                            <button class="btn" onclick="showTime()">Tampilkan Waktu</button>
+                            <button class="btn" onclick="startTimer()">Mulai Timer</button>
+                            <button class="btn" onclick="stopTimer()">Stop Timer</button>
+                        </div>
+                        <div id="timerDisplay" class="result-display" style="display: none;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                title: "Pengenal Bentuk",
+                emoji: "🔷",
+                description: "Belajar mengenal berbagai bentuk geometri",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🔷 Pengenal Bentuk</h3>
+                        <p>Klik bentuk yang diminta!</p>
+                        <div id="shapeQuestion" style="font-size: 1.3rem; text-align: center; margin: 20px 0;"></div>
+                        <div class="shape-container">
+                            <div class="shape circle" onclick="selectShape('lingkaran')">⭕</div>
+                            <div class="shape square" onclick="selectShape('persegi')">⬜</div>
+                            <div class="shape triangle" onclick="selectShape('segitiga')"></div>
+                        </div>
+                        <div id="shapeResult" class="result-display" style="display: none;"></div>
+                        <button class="btn" onclick="startShapeGame()">Mulai Permainan</button>
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                title: "Cuaca Hari Ini",
+                emoji: "🌤️",
+                description: "Simulasi cuaca dan belajar tentang iklim",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🌤️ Cuaca Hari Ini</h3>
+                        <div class="weather-icon" id="weatherIcon">☀️</div>
+                        <div style="text-align: center;">
+                            <button class="btn" onclick="changeWeather('sunny')">☀️ Cerah</button>
+                            <button class="btn" onclick="changeWeather('rainy')">🌧️ Hujan</button>
+                            <button class="btn" onclick="changeWeather('cloudy')">☁️ Berawan</button>
+                            <button class="btn" onclick="changeWeather('snowy')">❄️ Salju</button>
+                        </div>
+                        <div id="weatherDesc" class="result-display" style="display: none;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                title: "Penghitung Mundur",
+                emoji: "⏱️",
+                description: "Buat timer countdown untuk berbagai aktivitas",
+                content: `
+                    <div class="interactive-element">
+                        <h3>⏱️ Penghitung Mundur</h3>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <input type="number" id="countdownMinutes" class="input-field" placeholder="Menit" min="1" max="60" value="5">
+                            <button class="btn" onclick="startCountdown()">Mulai Hitung Mundur</button>
+                            <button class="btn" onclick="stopCountdown()">Stop</button>
+                        </div>
+                        <div id="countdownDisplay" class="clock-display">05:00</div>
+                        <div id="countdownResult" class="result-display" style="display: none;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                title: "Mixer Warna",
+                emoji: "🎭",
+                description: "Campurkan warna dan lihat hasilnya",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🎭 Mixer Warna</h3>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="margin: 20px 0;">
+                                <label>Merah: <input type="range" id="redSlider" class="slider" min="0" max="255" value="255" oninput="mixColors()"></label>
+                                <label>Hijau: <input type="range" id="greenSlider" class="slider" min="0" max="255" value="0" oninput="mixColors()"></label>
+                                <label>Biru: <input type="range" id="blueSlider" class="slider" min="0" max="255" value="0" oninput="mixColors()"></label>
+                            </div>
+                            <div id="colorResult" style="width: 200px; height: 200px; border-radius: 20px; margin: 20px auto; border: 3px solid #333; background: rgb(255,0,0);"></div>
+                            <div id="colorCode" class="result-display">Warna: Merah (RGB: 255, 0, 0)</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                title: "Tebak Angka",
+                emoji: "🔢",
+                description: "Permainan menebak angka dengan petunjuk",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🔢 Tebak Angka</h3>
+                        <p>Saya memikirkan angka antara 1-100. Bisakah kamu menebaknya?</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <input type="number" id="guessInput" class="input-field" placeholder="Masukkan tebakan" min="1" max="100">
+                            <button class="btn" onclick="makeGuess()">Tebak!</button>
+                            <button class="btn" onclick="startNumberGame()">Permainan Baru</button>
+                        </div>
+                        <div id="guessResult" class="result-display" style="display: none;"></div>
+                        <div id="guessHistory" style="margin: 15px 0; font-size: 0.9rem; color: #666;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                title: "Alphabet Song",
+                emoji: "🎵",
+                description: "Belajar alfabet dengan lagu interaktif",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🎵 Alphabet Song</h3>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div id="alphabetDisplay" style="font-size: 4rem; margin: 30px 0; color: #667eea;">A</div>
+                            <div id="alphabetWord" style="font-size: 1.5rem; margin: 20px 0; color: #333;">Apple (Apel)</div>
+                            <button class="btn" onclick="nextLetter()">Huruf Selanjutnya</button>
+                            <button class="btn" onclick="prevLetter()">Huruf Sebelumnya</button>
+                            <button class="btn" onclick="startAlphabetSong()">Putar Otomatis</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 15,
+                title: "Kuis Hewan",
+                emoji: "🐾",
+                description: "Tebak nama hewan dari emoji dan suaranya",
+                content: `
+                    <div class="interactive-element">
+                        <h3>🐾 Kuis Hewan</h3>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div id="animalEmoji" style="font-size: 6rem; margin: 30px 0;">🐱</div>
+                            <div id="animalSound" style="font-size: 1.3rem; margin: 20px 0; color: #666;">Suara: "Meow meow"</div>
+                            <input type="text" id="animalGuess" class="input-field" placeholder="Nama hewan ini?" style="width: 200px;">
+                            <button class="btn" onclick="checkAnimal()">Periksa</button>
+                            <button class="btn" onclick="nextAnimal()">Hewan Selanjutnya</button>
+                        </div>
+                        <div id="animalResult" class="result-display" style="display: none;"></div>
+                        <div id="animalScore" style="margin: 15px 0; font-weight: bold; color: #667eea;">Skor: 0</div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentProgram = null;
+        let gameStates = {};
+
+        // Initialize the application
+        function init() {
+            renderProgramCards();
+        }
+
+        function renderProgramCards() {
+            const grid = document.getElementById('programsGrid');
+            grid.innerHTML = programs.map(program => `
+                <div class="program-card" onclick="openProgram(${program.id})">
+                    <div class="program-title">
+                        <span class="program-emoji">${program.emoji}</span>
+                        ${program.title}
+                    </div>
+                    <div class="program-description">${program.description}</div>
+                </div>
+            `).join('');
+        }
+
+        function openProgram(id) {
+            const program = programs.find(p => p.id === id);
+            if (!program) return;
+
+            currentProgram = program;
+            
+            // Hide program grid and show content
+            document.getElementById('programsGrid').style.display = 'none';
+            const contentDiv = document.getElementById('programContent');
+            contentDiv.innerHTML = `
+                <button class="back-btn" onclick="goBack()">← Kembali ke Menu</button>
+                ${program.content}
+            `;
+            contentDiv.classList.add('active');
+
+            // Initialize specific program
+            initializeProgram(id);
+        }
+
+        function goBack() {
+            document.getElementById('programsGrid').style.display = 'grid';
+            document.getElementById('programContent').classList.remove('active');
+            currentProgram = null;
+        }
+
+        function initializeProgram(id) {
+            switch(id) {
+                case 2: initColorGame(); break;
+                case 4: initDrawing(); break;
+                case 8: showTime(); break;
+                case 12: mixColors(); break;
+                case 13: startNumberGame(); break;
+                case 14: initAlphabet(); break;
+                case 15: initAnimalQuiz(); break;
+            }
+        }
+
+        // Program 1: Calculator
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operator = document.getElementById('operator').value;
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                document.getElementById('calcResult').innerHTML = '❌ Masukkan angka yang valid!';
+                document.getElementById('calcResult').style.display = 'block';
+                return;
+            }
+            
+            let result;
+            switch(operator) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': result = num2 !== 0 ? num1 / num2 : 'Tidak bisa dibagi nol'; break;
+            }
+            
+            document.getElementById('calcResult').innerHTML = `🎉 Hasil: ${num1} ${operator} ${num2} = ${result}`;
+            document.getElementById('calcResult').style.display = 'block';
+        }
+
+        // Program 2: Color Game
+        function initColorGame() {
+            gameStates.colorGame = { score: 0, round: 0 };
+        }
+
+        function startColorGame() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'];
+            const colorNames = ['Merah', 'Tosca', 'Biru', 'Hijau', 'Kuning', 'Pink'];
+            
+            const targetIndex = Math.floor(Math.random() * colors.length);
+            const targetColor = colors[targetIndex];
+            
+            document.getElementById('targetColor').style.backgroundColor = targetColor;
+            
+            const shuffledColors = [...colors].sort(() => Math.random() - 0.5);
+            const optionsHtml = shuffledColors.map((color, index) => 
+                `<div class="color-box" style="background-color: ${color}" onclick="checkColor('${color}', '${targetColor}', '${colorNames[colors.indexOf(color)]}')"></div>`
+            ).join('');
+            
+            document.getElementById('colorOptions').innerHTML = optionsHtml;
+            document.getElementById('colorScore').style.display = 'none';
+        }
+
+        function checkColor(selected, target, colorName) {
+            const isCorrect = selected === target;
+            gameStates.colorGame.round++;
+            
+            if (isCorrect) {
+                gameStates.colorGame.score++;
+                document.getElementById('colorScore').innerHTML = `🎉 Benar! Itu warna ${colorName}. Skor: ${gameStates.colorGame.score}/${gameStates.colorGame.round}`;
+            } else {
+                document.getElementById('colorScore').innerHTML = `❌ Salah! Coba lagi. Skor: ${gameStates.colorGame.score}/${gameStates.colorGame.round}`;
+            }
+            
+            document.getElementById('colorScore').style.display = 'block';
+            setTimeout(startColorGame, 2000);
+        }
+
+        // Program 3: Piano
+        function playNote(note) {
+            const noteDisplay = document.getElementById('currentNote');
+            noteDisplay.innerHTML = `🎵 Nada: ${note}`;
+            noteDisplay.style.display = 'block';
+            
+            // Visual feedback
+            const key = document.querySelector(`[data-note="${note}"]`);
+            key.style.background = key.classList.contains('black') ? '#555' : '#e0e0e0';
+            setTimeout(() => {
+                key.style.background = key.classList.contains('black') ? '#333' : 'white';
+            }, 200);
+        }
+
+        // Program 4: Drawing
+        function initDrawing() {
+            const canvas = document.getElementById('drawingCanvas');
+            const ctx = canvas.getContext('2d');
+            let isDrawing = false;
+            let currentColor = 'black';
+            
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            function startDrawing(e) {
+                isDrawing = true;
+                draw(e);
+            }
+            
+            function draw(e) {
+                if (!isDrawing) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = currentColor;
+                
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+            
+            function stopDrawing() {
+                if (isDrawing) {
+                    isDrawing = false;
+                    ctx.beginPath();
+                }
+            }
+            
+            window.changeColor = function(color) {
+                currentColor = color;
+            };
+            
+            window.clearCanvas = function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            };
+        }
+
+        // Program 5: Math Quiz
+        function startMathQuiz() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            const operators = ['+', '-', '*'];
+            const operator = operators[Math.floor(Math.random() * operators.length)];
+            
+            let correctAnswer;
+            switch(operator) {
+                case '+': correctAnswer = num1 + num2; break;
+                case '-': correctAnswer = num1 - num2; break;
+                case '*': correctAnswer = num1 * num2; break;
+            }
+            
+            const wrongAnswers = [
+                correctAnswer + Math.floor(Math.random() * 5) + 1,
+                correctAnswer - Math.floor(Math.random() * 5) - 1,
+                correctAnswer + Math.floor(Math.random() * 10) + 5
+            ];
+            
+            const allAnswers = [correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('question').innerHTML = `${num1} ${operator} ${num2} = ?`;
+            document.getElementById('options').innerHTML = allAnswers.map(answer => 
+                `<div class="quiz-option" onclick="checkMathAnswer(${answer}, ${correctAnswer})">${answer}</div>`
+            ).join('');
+            
+            document.getElementById('quizResult').style.display = 'none';
+        }
+
+        function checkMathAnswer(selected, correct) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                if (parseInt(option.textContent) === correct) {
+                    option.classList.add('correct');
+                } else if (parseInt(option.textContent) === selected && selected !== correct) {
+                    option.classList.add('wrong');
+                }
+                option.onclick = null;
+            });
+            
+            const isCorrect = selected === correct;
+            document.getElementById('quizResult').innerHTML = isCorrect ? 
+                '🎉 Benar! Hebat sekali!' : `❌ Salah! Jawaban yang benar adalah ${correct}`;
+            document.getElementById('quizResult').style.display = 'block';
+            
+            setTimeout(() => {
+                options.forEach(option => {
+                    option.classList.remove('correct', 'wrong');
+                });
+                startMathQuiz();
+            }, 3000);
+        }
+
+        // Program 6: Memory Game
+        function startMemoryGame() {
+            const emojis = ['🐱', '🐶', '🐰', '🐸', '🦊', '🐼'];
+            const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            
+            gameStates.memoryGame = {
+                cards: cards,
+                flipped: [],
+                matched: [],
+                moves: 0
+            };
+            
+            const gameHtml = cards.map((emoji, index) => 
+                `<div class="memory-card" data-index="${index}" onclick="flipCard(${index})">?</div>`
+            ).join('');
+            
+            document.getElementById('memoryGame').innerHTML = gameHtml;
+            document.getElementById('memoryScore').style.display = 'none';
+        }
+
+        function flipCard(index) {
+            const gameState = gameStates.memoryGame;
+            if (gameState.flipped.length >= 2 || gameState.flipped.includes(index) || gameState.matched.includes(index)) {
+                return;
+            }
+            
+            const card = document.querySelector(`[data-index="${index}"]`);
+            card.textContent = gameState.cards[index];
+            card.classList.add('flipped');
+            gameState.flipped.push(index);
+            
+            if (gameState.flipped.length === 2) {
+                gameState.moves++;
+                setTimeout(checkMatch, 1000);
+            }
+        }
+
+        function checkMatch() {
+            const gameState = gameStates.memoryGame;
+            const [first, second] = gameState.flipped;
+            
+            if (gameState.cards[first] === gameState.cards[second]) {
+                gameState.matched.push(first, second);
+                gameState.flipped = [];
+                
+                if (gameState.matched.length === gameState.cards.length) {
+                    document.getElementById('memoryScore').innerHTML = `🎉 Selamat! Kamu menyelesaikan permainan dalam ${gameState.moves} langkah!`;
+                    document.getElementById('memoryScore').style.display = 'block';
+                }
+            } else {
+                const firstCard = document.querySelector(`[data-index="${first}"]`);
+                const secondCard = document.querySelector(`[data-index="${second}"]`);
+                
+                firstCard.textContent = '?';
+                secondCard.textContent = '?';
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                gameState.flipped = [];
+            }
+        }
+
+        // Program 7: Interactive Story
+        function checkStory() {
+            const blanks = document.querySelectorAll('.word-blank');
+            let correct = 0;
+            let total = blanks.length;
+            
+            blanks.forEach(blank => {
+                const userAnswer = blank.textContent.toLowerCase().trim();
+                const correctAnswer = blank.dataset.answer.toLowerCase();
+                
+                if (userAnswer === correctAnswer) {
+                    blank.style.backgroundColor = '#e8f5e8';
+                    blank.style.borderColor = '#4caf50';
+                    correct++;
+                } else {
+                    blank.style.backgroundColor = '#ffebee';
+                    blank.style.borderColor = '#f44336';
+                }
+            });
+            
+            document.getElementById('storyResult').innerHTML = 
+                `📊 Skor: ${correct}/${total} benar! ${correct === total ? '🎉 Sempurna!' : 'Coba lagi!'}`;
+            document.getElementById('storyResult').style.display = 'block';
+        }
+
+        // Program 8: Digital Clock
+        function showTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            document.getElementById('digitalClock').textContent = timeString;
+        }
+
+        let timerInterval;
+        let timerSeconds = 0;
+
+        function startTimer() {
+            timerSeconds = 0;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const minutes = Math.floor(timerSeconds / 60);
+                const seconds = timerSeconds % 60;
+                document.getElementById('timerDisplay').innerHTML = 
+                    `⏱️ Timer: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('timerDisplay').style.display = 'block';
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            document.getElementById('timerDisplay').innerHTML = 
+                `⏹️ Timer dihentikan pada: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Program 9: Shape Recognition
+        function startShapeGame() {
+            const shapes = ['lingkaran', 'persegi', 'segitiga'];
+            const targetShape = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            gameStates.shapeGame = { target: targetShape };
+            
+            document.getElementById('shapeQuestion').innerHTML = `Klik bentuk: ${targetShape.toUpperCase()}`;
+            document.getElementById('shapeResult').style.display = 'none';
+        }
+
+        function selectShape(shape) {
+            const isCorrect = shape === gameStates.shapeGame.target;
+            
+            document.getElementById('shapeResult').innerHTML = isCorrect ? 
+                `🎉 Benar! Itu adalah ${shape}!` : 
+                `❌ Salah! Yang diminta adalah ${gameStates.shapeGame.target}`;
+            document.getElementById('shapeResult').style.display = 'block';
+            
+            setTimeout(startShapeGame, 2000);
+        }
+
+        // Program 10: Weather
+        function changeWeather(weather) {
+            const weatherData = {
+                sunny: { icon: '☀️', desc: 'Hari ini cerah dan hangat! Cocok untuk bermain di luar.' },
+                rainy: { icon: '🌧️', desc: 'Hari ini hujan. Jangan lupa bawa payung!' },
+                cloudy: { icon: '☁️', desc: 'Hari ini berawan. Cuaca sejuk dan nyaman.' },
+                snowy: { icon: '❄️', desc: 'Hari ini bersalju! Sangat dingin dan indah.' }
+            };
+            
+            const data = weatherData[weather];
+            document.getElementById('weatherIcon').textContent = data.icon;
+            document.getElementById('weatherDesc').innerHTML = `🌤️ ${data.desc}`;
+            document.getElementById('weatherDesc').style.display = 'block';
+        }
+
+        // Program 11: Countdown Timer
+        let countdownInterval;
+
+        function startCountdown() {
+            const minutes = parseInt(document.getElementById('countdownMinutes').value) || 5;
+            let totalSeconds = minutes * 60;
+            
+            countdownInterval = setInterval(() => {
+                const mins = Math.floor(totalSeconds / 60);
+                const secs = totalSeconds % 60;
+                
+                document.getElementById('countdownDisplay').textContent = 
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (totalSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownResult').innerHTML = '⏰ Waktu habis! Ting ting ting!';
+                    document.getElementById('countdownResult').style.display = 'block';
+                    return;
+                }
+                
+                totalSeconds--;
+            }, 1000);
+            
+            document.getElementById('countdownResult').style.display = 'none';
+        }
+
+        function stopCountdown() {
+            clearInterval(countdownInterval);
+            document.getElementById('countdownResult').innerHTML = '⏹️ Timer dihentikan!';
+            document.getElementById('countdownResult').style.display = 'block';
+        }
+
+        // Program 12: Color Mixer
+        function mixColors() {
+            const red = document.getElementById('redSlider').value;
+            const green = document.getElementById('greenSlider').value;
+            const blue = document.getElementById('blueSlider').value;
+            
+            const color = `rgb(${red}, ${green}, ${blue})`;
+            document.getElementById('colorResult').style.background = color;
+            
+            let colorName = 'Campuran';
+            if (red > 200 && green < 100 && blue < 100) colorName = 'Merah';
+            else if (green > 200 && red < 100 && blue < 100) colorName = 'Hijau';
+            else if (blue > 200 && red < 100 && green < 100) colorName = 'Biru';
+            else if (red > 200 && green > 200 && blue < 100) colorName = 'Kuning';
+            else if (red > 200 && blue > 200 && green < 100) colorName = 'Ungu';
+            else if (green > 200 && blue > 200 && red < 100) colorName = 'Cyan';
+            
+            document.getElementById('colorCode').innerHTML = `Warna: ${colorName} (RGB: ${red}, ${green}, ${blue})`;
+        }
+
+        // Program 13: Number Guessing Game
+        function startNumberGame() {
+            gameStates.numberGame = {
+                target: Math.floor(Math.random() * 100) + 1,
+                guesses: [],
+                attempts: 0
+            };
+            
+            document.getElementById('guessResult').style.display = 'none';
+            document.getElementById('guessHistory').innerHTML = '';
+            document.getElementById('guessInput').value = '';
+        }
+
+        function makeGuess() {
+            const guess = parseInt(document.getElementById('guessInput').value);
+            const gameState = gameStates.numberGame;
+            
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                document.getElementById('guessResult').innerHTML = '❌ Masukkan angka antara 1-100!';
+                document.getElementById('guessResult').style.display = 'block';
+                return;
+            }
+            
+            gameState.attempts++;
+            gameState.guesses.push(guess);
+            
+            let message;
+            if (guess === gameState.target) {
+                message = `🎉 Benar! Angkanya adalah ${gameState.target}! Kamu berhasil dalam ${gameState.attempts} percobaan!`;
+            } else if (guess < gameState.target) {
+                message = '📈 Terlalu kecil! Coba angka yang lebih besar.';
+            } else {
+                message = '📉 Terlalu besar! Coba angka yang lebih kecil.';
+            }
+            
+            document.getElementById('guessResult').innerHTML = message;
+            document.getElementById('guessResult').style.display = 'block';
+            
+            document.getElementById('guessHistory').innerHTML = 
+                `Percobaan: ${gameState.guesses.join(', ')} (${gameState.attempts} kali)`;
+            
+            document.getElementById('guessInput').value = '';
+        }
+
+        // Program 14: Alphabet Song
+        function initAlphabet() {
+            gameStates.alphabet = {
+                current: 0,
+                letters: [
+                    {letter: 'A', word: 'Apple (Apel)'},
+                    {letter: 'B', word: 'Ball (Bola)'},
+                    {letter: 'C', word: 'Cat (Kucing)'},
+                    {letter: 'D', word: 'Dog (Anjing)'},
+                    {letter: 'E', word: 'Elephant (Gajah)'},
+                    {letter: 'F', word: 'Fish (Ikan)'},
+                    {letter: 'G', word: 'Goat (Kambing)'},
+                    {letter: 'H', word: 'House (Rumah)'},
+                    {letter: 'I', word: 'Ice (Es)'},
+                    {letter: 'J', word: 'Juice (Jus)'},
+                    {letter: 'K', word: 'Kite (Layang-layang)'},
+                    {letter: 'L', word: 'Lion (Singa)'},
+                    {letter: 'M', word: 'Mouse (Tikus)'},
+                    {letter: 'N', word: 'Nose (Hidung)'},
+                    {letter: 'O', word: 'Orange (Jeruk)'},
+                    {letter: 'P', word: 'Pig (Babi)'},
+                    {letter: 'Q', word: 'Queen (Ratu)'},
+                    {letter: 'R', word: 'Rabbit (Kelinci)'},
+                    {letter: 'S', word: 'Sun (Matahari)'},
+                    {letter: 'T', word: 'Tree (Pohon)'},
+                    {letter: 'U', word: 'Umbrella (Payung)'},
+                    {letter: 'V', word: 'Van (Mobil van)'},
+                    {letter: 'W', word: 'Water (Air)'},
+                    {letter: 'X', word: 'X-ray (Rontgen)'},
+                    {letter: 'Y', word: 'Yellow (Kuning)'},
+                    {letter: 'Z', word: 'Zebra (Zebra)'}
+                ]
+            };
+            updateAlphabet();
+        }
+
+        function updateAlphabet() {
+            const state = gameStates.alphabet;
+            const current = state.letters[state.current];
+            
+            document.getElementById('alphabetDisplay').textContent = current.letter;
+            document.getElementById('alphabetWord').textContent = current.word;
+        }
+
+        function nextLetter() {
+            const state = gameStates.alphabet;
+            state.current = (state.current + 1) % state.letters.length;
+            updateAlphabet();
+        }
+
+        function prevLetter() {
+            const state = gameStates.alphabet;
+            state.current = state.current === 0 ? state.letters.length - 1 : state.current - 1;
+            updateAlphabet();
+        }
+
+        let alphabetInterval;
+
+        function startAlphabetSong() {
+            alphabetInterval = setInterval(nextLetter, 2000);
+            setTimeout(() => {
+                clearInterval(alphabetInterval);
+            }, 52000); // 26 letters * 2 seconds
+        }
+
+        // Program 15: Animal Quiz
+        function initAnimalQuiz() {
+            gameStates.animalQuiz = {
+                current: 0,
+                score: 0,
+                animals: [
+                    {emoji: '🐱', sound: 'Meow meow', name: 'kucing'},
+                    {emoji: '🐶', sound: 'Woof woof', name: 'anjing'},
+                    {emoji: '🐄', sound: 'Moo moo', name: 'sapi'},
+                    {emoji: '🐷', sound: 'Oink oink', name: 'babi'},
+                    {emoji: '🐸', sound: 'Ribbit ribbit', name: 'katak'},
+                    {emoji: '🐔', sound: 'Cluck cluck', name: 'ayam'},
+                    {emoji: '🦆', sound: 'Quack quack', name: 'bebek'},
+                    {emoji: '🐺', sound: 'Howl howl', name: 'serigala'},
+                    {emoji: '🦁', sound: 'Roar roar', name: 'singa'},
+                    {emoji: '🐘', sound: 'Trumpet trumpet', name: 'gajah'}
+                ]
+            };
+            updateAnimalQuiz();
+        }
+
+        function updateAnimalQuiz() {
+            const state = gameStates.animalQuiz;
+            const current = state.animals[state.current];
+            
+            document.getElementById('animalEmoji').textContent = current.emoji;
+            document.getElementById('animalSound').textContent = `Suara: "${current.sound}"`;
+            document.getElementById('animalScore').textContent = `Skor: ${state.score}`;
+            document.getElementById('animalGuess').value = '';
+            document.getElementById('animalResult').style.display = 'none';
+        }
+
+        function checkAnimal() {
+            const state = gameStates.animalQuiz;
+            const current = state.animals[state.current];
+            const guess = document.getElementById('animalGuess').value.toLowerCase().trim();
+            
+            if (guess === current.name) {
+                state.score++;
+                document.getElementById('animalResult').innerHTML = `🎉 Benar! Itu adalah ${current.name}!`;
+            } else {
+                document.getElementById('animalResult').innerHTML = `❌ Salah! Itu adalah ${current.name}.`;
+            }
+            
+            document.getElementById('animalResult').style.display = 'block';
+            document.getElementById('animalScore').textContent = `Skor: ${state.score}`;
+        }
+
+        function nextAnimal() {
+            const state = gameStates.animalQuiz;
+            state.current = (state.current + 1) % state.animals.length;
+            updateAnimalQuiz();
+        }
+
+        // Initialize the application when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982ed2ab763aa24f',t:'MTc1ODUxMjg2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
